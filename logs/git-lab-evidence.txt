@@ -1,0 +1,268 @@
+격리 실습: 로컬 임시 저장소. 실제 팀원 GitHub 활동이 아님.
+$ git init --bare /tmp/mission2-2-git-lab-4xrhfvcl/remote.git
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /tmp/mission2-2-git-lab-4xrhfvcl/remote.git/
+[exit=0]
+$ git init -b main
+Initialized empty Git repository in /tmp/mission2-2-git-lab-4xrhfvcl/work/.git/
+[exit=0]
+$ git config user.name Mission Lab Automation
+[exit=0]
+$ git config user.email lab@example.invalid
+[exit=0]
+$ git config commit.gpgsign false
+[exit=0]
+$ git config core.autocrlf false
+[exit=0]
+$ git add settings.txt
+[exit=0]
+$ git commit -m feat: initialize shared settings
+[main (root-commit) 416aad3] feat: initialize shared settings
+ 1 file changed, 9 insertions(+)
+ create mode 100644 settings.txt
+[exit=0]
+$ git branch feature/lab-banner
+[exit=0]
+$ git branch feature/lab-guide
+[exit=0]
+$ git switch feature/lab-banner
+Switched to branch 'feature/lab-banner'
+[exit=0]
+$ git add settings.txt
+[exit=0]
+$ git commit -m feat: propose banner text
+[feature/lab-banner 1c0bde0] feat: propose banner text
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit=0]
+$ git switch feature/lab-guide
+Switched to branch 'feature/lab-guide'
+[exit=0]
+$ git add settings.txt
+[exit=0]
+$ git commit -m docs: propose help text
+[feature/lab-guide 7dd43df] docs: propose help text
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit=0]
+$ git switch main
+Switched to branch 'main'
+[exit=0]
+$ git add settings.txt
+[exit=0]
+$ git commit -m feat: refine common display text
+[main 2bad277] feat: refine common display text
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+[exit=0]
+
+=== Conflict #1: same file, same hunk (banner) ===
+$ git switch feature/lab-banner
+Switched to branch 'feature/lab-banner'
+[exit=0]
+$ git merge main
+Auto-merging settings.txt
+CONFLICT (content): Merge conflict in settings.txt
+Automatic merge failed; fix conflicts and then commit the result.
+[exit=1]
+$ git status --short
+UU settings.txt
+[exit=0]
+<<<<<<< HEAD
+BANNER=friends python
+=======
+BANNER=team utilities
+>>>>>>> main
+# line 1
+# line 2
+# line 3
+# line 4
+# line 5
+# line 6
+# line 7
+GUIDE=provide arguments
+
+$ git add settings.txt
+[exit=0]
+$ git commit -m fix: resolve banner conflict preserving both intents
+[feature/lab-banner b3ead89] fix: resolve banner conflict preserving both intents
+[exit=0]
+$ git switch main
+Switched to branch 'main'
+[exit=0]
+$ git merge --no-ff feature/lab-banner -m merge: integrate banner resolution
+Merge made by the 'ort' strategy.
+ settings.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit=0]
+
+=== Conflict #2: same file, same hunk (guide) ===
+$ git switch feature/lab-guide
+Switched to branch 'feature/lab-guide'
+[exit=0]
+$ git merge main
+Auto-merging settings.txt
+CONFLICT (content): Merge conflict in settings.txt
+Automatic merge failed; fix conflicts and then commit the result.
+[exit=1]
+$ git status --short
+UU settings.txt
+[exit=0]
+BANNER=friends team utilities
+# line 1
+# line 2
+# line 3
+# line 4
+# line 5
+# line 6
+# line 7
+<<<<<<< HEAD
+GUIDE=use help
+=======
+GUIDE=provide arguments
+>>>>>>> main
+
+$ git add settings.txt
+[exit=0]
+$ git commit -m fix: resolve guide conflict preserving both intents
+[feature/lab-guide e3e6fdf] fix: resolve guide conflict preserving both intents
+[exit=0]
+$ git switch main
+Switched to branch 'main'
+[exit=0]
+$ git merge --no-ff feature/lab-guide -m merge: integrate guide resolution
+Merge made by the 'ort' strategy.
+ settings.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[exit=0]
+
+=== Troubleshooting: amend (unpublished) ===
+$ git switch -c feature/lab-troubleshooting
+Switched to a new branch 'feature/lab-troubleshooting'
+[exit=0]
+$ git add settings.txt
+[exit=0]
+$ git commit -m docs: add exercise note
+[feature/lab-troubleshooting abbe1fd] docs: add exercise note
+ 1 file changed, 1 insertion(+)
+[exit=0]
+$ git rev-parse HEAD
+abbe1fd064e9e1363bc4aa68a3d2db8cbda097af
+[exit=0]
+$ git commit --amend -m docs: clarify exercise note for amend demonstration
+[feature/lab-troubleshooting 6f2147d] docs: clarify exercise note for amend demonstration
+ Date: Wed Dec 30 12:19:43 2026 +0900
+ 1 file changed, 1 insertion(+)
+[exit=0]
+$ git rev-parse HEAD
+6f2147d8814cfa668b1f72bbf41df7670cc39401
+[exit=0]
+
+=== Troubleshooting: reset --soft (unpublished) ===
+$ git add settings.txt
+[exit=0]
+$ git commit -m docs: add temporary review note
+[feature/lab-troubleshooting c010d45] docs: add temporary review note
+ 1 file changed, 1 insertion(+)
+[exit=0]
+$ git reset --soft HEAD~1
+[exit=0]
+$ git status --short
+M  settings.txt
+[exit=0]
+$ git add settings.txt
+[exit=0]
+$ git commit -m docs: preserve staged review note
+[feature/lab-troubleshooting ed15d89] docs: preserve staged review note
+ 1 file changed, 1 insertion(+)
+[exit=0]
+
+=== Troubleshooting: revert (pushed to local bare remote) ===
+$ git remote add origin /tmp/mission2-2-git-lab-4xrhfvcl/remote.git
+[exit=0]
+$ git push -u origin feature/lab-troubleshooting
+To /tmp/mission2-2-git-lab-4xrhfvcl/remote.git
+ * [new branch]      feature/lab-troubleshooting -> feature/lab-troubleshooting
+branch 'feature/lab-troubleshooting' set up to track 'origin/feature/lab-troubleshooting'.
+[exit=0]
+$ git rev-parse HEAD
+ed15d89271df425e1cae7a40128850a021fc5284
+[exit=0]
+$ git revert --no-edit ed15d89271df425e1cae7a40128850a021fc5284
+[feature/lab-troubleshooting a771e52] Revert "docs: preserve staged review note"
+ Date: Wed Dec 30 12:19:44 2026 +0900
+ 1 file changed, 1 deletion(-)
+[exit=0]
+$ git push origin feature/lab-troubleshooting
+To /tmp/mission2-2-git-lab-4xrhfvcl/remote.git
+   ed15d89..a771e52  feature/lab-troubleshooting -> feature/lab-troubleshooting
+[exit=0]
+
+=== Troubleshooting: stash and stash pop ===
+$ git stash push -m draft: hold uncommitted changes
+Saved working directory and index state On feature/lab-troubleshooting: draft: hold uncommitted changes
+[exit=0]
+$ git stash list
+stash@{0}: On feature/lab-troubleshooting: draft: hold uncommitted changes
+[exit=0]
+$ git status --short
+[exit=0]
+$ git switch main
+Switched to branch 'main'
+[exit=0]
+$ git switch feature/lab-troubleshooting
+Switched to branch 'feature/lab-troubleshooting'
+Your branch is up to date with 'origin/feature/lab-troubleshooting'.
+[exit=0]
+$ git stash pop
+On branch feature/lab-troubleshooting
+Your branch is up to date with 'origin/feature/lab-troubleshooting'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   settings.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (084e359e23ae6eea0106904f8512279ce53caaf9)
+[exit=0]
+$ git status --short
+ M settings.txt
+[exit=0]
+$ git restore settings.txt
+[exit=0]
+
+=== Actual isolated Git history ===
+$ git log --oneline --graph --all
+* a771e52 Revert "docs: preserve staged review note"
+* ed15d89 docs: preserve staged review note
+* 6f2147d docs: clarify exercise note for amend demonstration
+*   c7bd4a0 merge: integrate guide resolution
+|\  
+| *   e3e6fdf fix: resolve guide conflict preserving both intents
+| |\  
+| |/  
+|/|   
+* |   1800fa1 merge: integrate banner resolution
+|\ \  
+| * \   b3ead89 fix: resolve banner conflict preserving both intents
+| |\ \  
+| |/ /  
+|/| |   
+* | | 2bad277 feat: refine common display text
+| * | 1c0bde0 feat: propose banner text
+|/ /  
+| * 7dd43df docs: propose help text
+|/  
+* 416aad3 feat: initialize shared settings
+[exit=0]
+PASS: 2 conflicts, amend, reset --soft, revert, stash/pop.

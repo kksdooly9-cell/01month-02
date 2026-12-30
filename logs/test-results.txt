@@ -1,0 +1,26 @@
+Python 3.12.16
+test_days (test_utils.CLITests.test_days) ... ok
+test_invalid_dates (test_utils.CLITests.test_invalid_dates) ... ok
+test_normalize (test_utils.CLITests.test_normalize) ... ok
+test_sum (test_utils.CLITests.test_sum) ... ok
+test_empty (test_utils.CalculationTests.test_empty) ... ok
+test_invalid (test_utils.CalculationTests.test_invalid) ... ok
+test_overflow (test_utils.CalculationTests.test_overflow) ... ok
+test_total (test_utils.CalculationTests.test_total) ... ok
+test_invalid (test_utils.DateTests.test_invalid) ... ok
+test_leap_year (test_utils.DateTests.test_leap_year) ... ok
+test_reverse (test_utils.DateTests.test_reverse) ... ok
+test_same (test_utils.DateTests.test_same) ... ok
+test_blank (test_utils.TextTests.test_blank) ... ok
+test_invalid_type (test_utils.TextTests.test_invalid_type) ... ok
+test_normalize (test_utils.TextTests.test_normalize) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.007s
+
+OK
+
+CLI smoke tests
+60.0
+친구와 함께
+3
